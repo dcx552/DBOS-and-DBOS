@@ -2,11 +2,32 @@
 
 DBOS（DouBao OS）是一个**从零手写的 16 位实时模式操作系统**：自带引导扇区、内核、图形桌面、文件系统和仿 Windows 2000 的安装程序。不需要 DOS，不需要任何现成运行时，一张光盘就能把整台机器接管下来。
 
-当前版本：**DBOS 2000b**（BUILD 76800b）
+当前版本：**DBOS XP**（BUILD 76001）
 
-全部版本都在 [Releases](https://github.com/dcx552/DBOS-and-DBOS/releases) 里，按从老到新排列（DBDOS → 0.0.x → DR → SA → 3.x → 95 → 98 → 99 → 2000b）。
+全部版本都在 [Releases](https://github.com/dcx552/DBOS-and-DBOS/releases) 里，按从老到新排列（DBDOS → 0.0.x → DR → SA → 3.x → 95 → 98 → 99 → 2000 → 2000a → 2000b → XP）。
 
 > **前身：DBDOS。** DBOS 最早是从 DBDOS 长出来的 —— 那时候它还是跑在 DOS 上面的一个程序。后来才自己接管引导扇区、自己写 FAT12，变成现在这个不用 DOS 的独立系统。DBDOS 的镜像会一起保留在本仓库的下载页里，DBDOS 这条线后面也会继续更新，两条线并行。
+
+
+## DBOS XP：把安装器做成图形界面
+
+XP 是 2000b 之后的版本，内核 `dbos_xp.asm`（51 343 B / 101 扇区），安装程序独立成 `xp_setup.inc`。这一版最大的变化是**安装器从文本模式整段换成图形界面，全程可以用鼠标点**：
+
+1. **i386 阶段** —— `Setup is loading files`，逐行列出 `NTOSKRNL.EXE` / `HAL.DLL` / `BOOTVID.DLL` / `KDCOM.DLL` / `DBOSKRNL.SYS`，下面走进度条
+2. **安装设备** —— 键盘、PS/2 鼠标、VESA 1024×768 显示、IDE 控制器、软驱控制器，逐条打 `[ OK ]`
+3. **输入名字** —— 弹出带标题栏的对话框，键入名字后写入 USER.CFG
+4. **产品密钥** —— `DBOS1145` / `DBOS7891`（永久）、`DBOS1234`（180 天），也可以点 **Skip** 跳过；跳过能装完，但桌面保持未激活锁定（Setup 窗口 NOT ACTIVE）
+5. **安装网络 → 网络配置** —— 装 TCP/IP 与 DBOS Networks 客户端，然后选 Typical settings（10.0.2.15 / 255.255.255.0 / 10.0.2.2）或 Custom settings 手填 IP、掩码、网关
+6. **格式化 C: → 复制系统文件 → 完成页** —— 显示 User 与 activated 状态，回车重启
+7. **XP 欢迎屏** —— 蓝色底、白色分隔线、用户磁贴，点名字或按 ENTER 进桌面
+
+桌面换成 Bliss 风格蓝天草坡壁纸、Luna 蓝任务栏、绿色 Start、任务栏时钟。USER.CFG 升级到 v2（名字、密钥、激活状态、网络参数，存在硬盘 128 号扇区，带 `0xD0` 魔数校验）。
+
+**三种介质都能装**：`DBOS-XP.IMG` 软盘、`DBOS-XP.iso` 光盘（isolinux + memdisk），装好后从硬盘启动。
+
+**PLUS! 主题盘**：`DBOS-XP-PLUS.IMG` 挂在 A: 上开机，系统读 A: 第 200 号扇区发现 `PLUS` 标记就套用主题，任务栏出现 `PLUS!`。主题号：1 橄榄绿 / 2 银灰 / 3 玫瑰红。
+
+构建：`python3 build_sa.py xp`（产出 `DBOS-XP.IMG`），`python3 build_iso.py XP`（产出 `DBOS-XP.iso`）。
 
 ## 安装（推荐：用安装软盘）
 
