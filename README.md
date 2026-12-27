@@ -64,12 +64,25 @@ qemu-system-i386 -m 32 -hda dbos.img -cdrom DBOS-2000B.iso -boot d
 ![登录框](docs/screenshots/06-login.png)
 ![桌面](docs/screenshots/07-desktop.png)
 
+## 版本与依赖
+
+仓库里同时放了 DBOS 和它的前身 DBDOS，因为有些早期版本必须靠 DBDOS 才能跑起来：
+
+| 版本 | 启动方式 | 是否需要 DBDOS |
+| --- | --- | --- |
+| DBDOS 系列（`DBDOS-BOOT.IMG`、`DBDOS-INST1.IMG`、`DBDOS-HDD-UTM.zip`） | 自带引导软盘 | 自身即宿主 |
+| DBOS 0.0.1 / 0.0.2（`DBOS-0.0.1-INST.IMG`、`DBOS-0.0.2-INST.IMG`） | 安装盘 | **需要**，跑在 DBDOS 环境里 |
+| DBOS DR1 / DR2 | .COM 程序，由安装盘内的 DBDOS 带起来 | **需要**，跑在 DBDOS / FreeDOS 上 |
+| DBOS SA 1.1 / 1.2 | 自写引导扇区 + FAT12 | 不需要 |
+| DBOS 3.1 ~ 3.2.4、95 系列、98、99、2000 / 2000a / 2000b | 自写引导扇区（软盘或光盘） | 不需要 |
+
+脱离 DOS 是从 SA 1.1 开始的：DR1 / DR2 仍是 DBDOS 上的 .COM 程序，DBDOS 只作为历史版本保留，两条线继续并行维护。
+
 ## 构建
 
 需要 NASM、mtools、genisoimage、isolinux、qemu-system-i386。
 
 ```bash
-cd src
 python3 build_sa.py        # 生成 DBOS-SA-BOOT.IMG（1.44MB 安装盘）
 python3 build_iso.py 2000B # 生成 DBOS-2000B.iso（光盘安装盘）
 ```
