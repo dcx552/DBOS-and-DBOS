@@ -4,6 +4,8 @@ DBOS（DouBao OS）是一个**从零手写的 16 位实时模式操作系统**�
 
 当前版本：**DBOS 2000b**（BUILD 76800b）
 
+全部版本都在 [Releases](https://github.com/dcx552/DBOS-and-DBOS/releases) 里，按从老到新排列（DBDOS → 0.0.x → DR → SA → 3.x → 95 → 98 → 99 → 2000b）。
+
 > **前身：DBDOS。** DBOS 最早是从 DBDOS 长出来的 —— 那时候它还是跑在 DOS 上面的一个程序。后来才自己接管引导扇区、自己写 FAT12，变成现在这个不用 DOS 的独立系统。DBDOS 的镜像会一起保留在本仓库的下载页里，DBDOS 这条线后面也会继续更新，两条线并行。
 
 ## 安装（推荐：用安装软盘）
